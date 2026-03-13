@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnonVoice — Safe, Anonymous Workplace Feedback</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --p:#6C63FF;--pm:#8B85FF;--pdk:#3C3489;--plt:#EEEDFE;
+  --t:#10B981;--tlt:#D1FAE5;--tdk:#065F46;
+  --c:#EF4444;--clt:#FEE2E2;
+  --a:#F59E0B;--alt:#FEF3C7;
+  --text:#1A1825;--text2:#6B6880;--text3:#A09DB8;
+  --bg:#F8F7FF;--card:#FFFFFF;--border:#E5E4F0;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--card);line-height:1.6;overflow-x:hidden}
+
+/* ═══ NAV ═══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 6%;background:rgba(255,255,255,0.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(229,228,240,0.6);height:66px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--p),var(--pm));display:flex;align-items:center;justify-content:center}
+.nav-brand{font-size:18px;font-weight:700;color:var(--text);letter-spacing:-0.3px}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text2);text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:var(--p)}
+.nav-cta{background:linear-gradient(135deg,var(--p),var(--pm));color:#fff;border:none;padding:9px 22px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .2s;box-shadow:0 4px 14px rgba(108,99,255,0.3);font-family:'DM Sans',sans-serif}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(108,99,255,0.38)}
+
+/* ═══ HERO ═══ */
+.hero{padding:140px 6% 100px;background:linear-gradient(180deg,#F8F7FF 0%,#FFFFFF 100%);position:relative;overflow:hidden;text-align:center}
+.hero::before{content:'';position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(108,99,255,0.08) 0%,transparent 60%);top:-200px;left:50%;transform:translateX(-50%);pointer-events:none}
+.hero::after{content:'';position:absolute;width:600px;height:400px;border-radius:50%;background:radial-gradient(ellipse,rgba(16,185,129,0.07) 0%,transparent 70%);bottom:-100px;right:-100px;pointer-events:none}
+
+.hero-tag{display:inline-flex;align-items:center;gap:7px;background:var(--plt);color:var(--pdk);font-size:13px;font-weight:600;padding:5px 14px;border-radius:20px;margin-bottom:24px;border:1px solid rgba(108,99,255,0.2)}
+.hero-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--t);animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(40px,6vw,76px);line-height:1.1;letter-spacing:-1px;color:var(--text);max-width:820px;margin:0 auto 20px}
+.hero h1 .accent{color:var(--p)}
+.hero p{font-size:clamp(16px,2vw,19px);color:var(--text2);max-width:560px;margin:0 auto 38px;line-height:1.75}
+
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:64px}
+.btn-primary{background:linear-gradient(135deg,var(--p),var(--pm));color:#fff;border:none;padding:14px 32px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .2s;box-shadow:0 6px 20px rgba(108,99,255,0.32);font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(108,99,255,0.4)}
+.btn-secondary{background:var(--card);color:var(--text);border:1.5px solid var(--border);padding:14px 32px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .2s;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:8px}
+.btn-secondary:hover{border-color:var(--p);color:var(--p);transform:translateY(-2px)}
+
+/* App preview */
+.hero-preview{max-width:900px;margin:0 auto;border-radius:20px;border:1px solid var(--border);box-shadow:0 24px 80px rgba(108,99,255,0.14),0 8px 24px rgba(0,0,0,.06);overflow:hidden;position:relative;z-index:1}
+.preview-bar{background:#f2f1f8;padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)}
+.preview-dot{width:12px;height:12px;border-radius:50%}
+.preview-url{flex:1;background:var(--card);border-radius:6px;padding:5px 12px;font-size:12px;color:var(--text3);font-family:monospace;display:flex;align-items:center;gap:6px;max-width:340px;margin:0 auto}
+.preview-screen{background:var(--bg);min-height:340px;display:grid;grid-template-columns:200px 1fr;overflow:hidden}
+.preview-sb{background:var(--card);padding:16px;border-right:1px solid var(--border)}
+.preview-sb-logo{display:flex;align-items:center;gap:8px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.preview-sb-icon{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,var(--p),var(--pm));flex-shrink:0}
+.preview-sb-name{font-size:13px;font-weight:700}
+.preview-nav-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:6px;font-size:12px;color:var(--text2);margin-bottom:2px;font-weight:500}
+.preview-nav-item.active{background:var(--plt);color:var(--pdk);font-weight:600}
+.preview-nav-dot{width:8px;height:8px;border-radius:50%;background:var(--border);flex-shrink:0}
+.preview-nav-item.active .preview-nav-dot{background:var(--p)}
+.preview-main{padding:16px}
+.preview-post{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px}
+.preview-post-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.preview-avatar{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#C4C1FF,#A5B4FC);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--pdk)}
+.preview-name{font-size:11px;font-weight:600}
+.preview-time{font-size:10px;color:var(--text3);margin-left:auto}
+.preview-badge{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600;background:var(--clt);color:var(--cdk)}
+.preview-text{font-size:11px;color:var(--text2);line-height:1.5;margin-bottom:7px}
+.preview-tag{font-size:10px;padding:2px 8px;border-radius:10px;background:var(--plt);color:var(--pdk);font-weight:600;display:inline-block}
+.preview-hr-resp{background:var(--tlt);border-left:2px solid var(--t);padding:6px 9px;margin-top:6px;border-radius:0 5px 5px 0}
+.preview-hr-lbl{font-size:9px;font-weight:700;color:var(--t);text-transform:uppercase;margin-bottom:2px}
+.preview-hr-txt{font-size:10px;color:var(--tdk)}
+
+/* ═══ STATS ═══ */
+.stats{padding:50px 6%;background:linear-gradient(135deg,var(--pdk),var(--p));text-align:center}
+.stats-grid{display:flex;justify-content:center;gap:0;flex-wrap:wrap;max-width:800px;margin:0 auto}
+.stat{flex:1;min-width:180px;padding:20px;position:relative}
+.stat:not(:last-child)::after{content:'';position:absolute;right:0;top:25%;height:50%;width:1px;background:rgba(255,255,255,0.2)}
+.stat-n{font-family:'DM Serif Display',serif;font-size:44px;color:#fff;line-height:1;margin-bottom:6px}
+.stat-l{font-size:14px;color:rgba(255,255,255,0.75);font-weight:500}
+
+/* ═══ FEATURES ═══ */
+.features{padding:96px 6%;background:var(--card)}
+.section-pre{font-size:13px;font-weight:700;color:var(--p);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;text-align:center}
+.section-t{font-family:'DM Serif Display',serif;font-size:clamp(30px,4vw,46px);text-align:center;color:var(--text);max-width:600px;margin:0 auto 12px;letter-spacing:-0.5px}
+.section-s{font-size:17px;color:var(--text2);text-align:center;max-width:520px;margin:0 auto 56px;line-height:1.7}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1080px;margin:0 auto}
+.feat{background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:28px;transition:all .25s;position:relative;overflow:hidden}
+.feat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--feat-color,var(--p)),transparent);opacity:0;transition:opacity .25s}
+.feat:hover{box-shadow:0 12px 40px rgba(108,99,255,0.12);transform:translateY(-3px);border-color:var(--p)}
+.feat:hover::before{opacity:1}
+.feat-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feat h3{font-size:17px;font-weight:700;margin-bottom:8px;letter-spacing:-0.2px}
+.feat p{font-size:14px;color:var(--text2);line-height:1.7}
+
+/* ═══ HOW IT WORKS ═══ */
+.how{padding:96px 6%;background:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1000px;margin:0 auto;position:relative}
+.steps::before{content:'';position:absolute;top:30px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,var(--p),var(--pm),var(--t));opacity:.3;z-index:0}
+.step{text-align:center;position:relative;z-index:1;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px 16px;transition:all .2s}
+.step:hover{box-shadow:0 8px 28px rgba(108,99,255,.12);transform:translateY(-3px)}
+.step-n{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pm));color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 6px 16px rgba(108,99,255,.3)}
+.step h3{font-size:15px;font-weight:700;margin-bottom:7px;letter-spacing:-0.1px}
+.step p{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* ═══ ROLES ═══ */
+.roles{padding:96px 6%;background:var(--card)}
+.roles-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:940px;margin:0 auto}
+.role-card{border-radius:20px;padding:36px;border:1px solid var(--border);position:relative;overflow:hidden}
+.role-card::before{content:'';position:absolute;top:0;right:0;width:200px;height:200px;border-radius:50%;opacity:.08;pointer-events:none}
+.role-emp{background:linear-gradient(135deg,#F8F7FF,#EDE9FE);border-color:rgba(108,99,255,.2)}
+.role-emp::before{background:var(--p)}
+.role-hr{background:linear-gradient(135deg,#F0FDF9,#D1FAE5);border-color:rgba(16,185,129,.2)}
+.role-hr::before{background:var(--t)}
+.role-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.role-card h3{font-size:22px;font-weight:700;margin-bottom:10px;letter-spacing:-0.3px}
+.role-card p{font-size:14px;color:var(--text2);margin-bottom:18px;line-height:1.7}
+.role-list{list-style:none;display:flex;flex-direction:column;gap:9px}
+.role-list li{display:flex;align-items:flex-start;gap:9px;font-size:14px;color:var(--text2)}
+.role-list li::before{content:'✓';font-size:13px;font-weight:700;flex-shrink:0;margin-top:1px}
+.role-emp .role-list li::before{color:var(--p)}
+.role-hr .role-list li::before{color:var(--t)}
+
+/* ═══ TESTIMONIALS ═══ */
+.testi{padding:96px 6%;background:var(--bg)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1000px;margin:0 auto}
+.tcard{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;transition:all .2s}
+.tcard:hover{box-shadow:0 10px 32px rgba(108,99,255,.1);transform:translateY(-3px)}
+.tcard-stars{color:var(--a);font-size:14px;letter-spacing:1px;margin-bottom:12px}
+.tcard-text{font-size:14px;line-height:1.75;color:var(--text);margin-bottom:18px;font-style:italic}
+.tcard-author{display:flex;align-items:center;gap:10px}
+.tcard-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.tcard-name{font-size:13px;font-weight:600}
+.tcard-role{font-size:12px;color:var(--text3)}
+
+/* ═══ PRIVACY ═══ */
+.privacy{padding:96px 6%;background:linear-gradient(135deg,var(--pdk),var(--p));text-align:center}
+.privacy-title{font-family:'DM Serif Display',serif;font-size:clamp(28px,4vw,46px);color:#fff;max-width:600px;margin:0 auto 16px;letter-spacing:-0.5px}
+.privacy-sub{font-size:17px;color:rgba(255,255,255,.8);max-width:500px;margin:0 auto 48px;line-height:1.7}
+.privacy-pills{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:48px}
+.ppill{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);padding:8px 18px;border-radius:20px;font-size:14px;font-weight:500;backdrop-filter:blur(8px)}
+
+/* ═══ CTA ═══ */
+.cta{padding:96px 6%;background:var(--card);text-align:center}
+.cta h2{font-family:'DM Serif Display',serif;font-size:clamp(30px,4.5vw,52px);max-width:640px;margin:0 auto 16px;letter-spacing:-0.5px}
+.cta p{font-size:17px;color:var(--text2);max-width:440px;margin:0 auto 38px;line-height:1.7}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--text);color:rgba(255,255,255,.5);padding:48px 6% 32px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand{font-family:'DM Serif Display',serif;font-size:22px;color:#fff;margin-bottom:10px}
+.footer-desc{font-size:13px;line-height:1.75}
+.footer-col h4{font-size:13px;font-weight:700;color:#fff;margin-bottom:16px;letter-spacing:.04em;text-transform:uppercase}
+.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;margin-bottom:9px;transition:color .15s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:12px;flex-wrap:wrap;gap:12px}
+
+@media(max-width:768px){
+  .feat-grid,.roles-grid,.testi-grid,.steps,.footer-top{grid-template-columns:1fr}
+  .steps::before{display:none}
+  .stat-n{font-size:32px}
+  .stats-grid{gap:0}
+  nav{padding:0 4%}
+  .hero{padding:120px 4% 80px}
+  .features,.how,.roles,.testi,.cta,.privacy{padding:72px 4%}
+  .preview-screen{grid-template-columns:1fr}
+  .preview-sb{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-icon">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="white" stroke-width="1.8"><circle cx="9" cy="7" r="3"/><path d="M4 16a5 5 0 0110 0"/><path d="M15 4a3 3 0 010 5M3 4a3 3 0 000 5"/></svg>
+    </div>
+    <div class="nav-brand">AnonVoice</div>
+  </div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#roles">For HR</a>
+  </div>
+  <a href="anonvoice_app.html" class="nav-cta">Open app →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag"><div class="dot"></div>Now live at IMI BH</div>
+  <h1>Every voice <span class="accent">matters.</span><br>No name needed.</h1>
+  <p>AnonVoice gives employees a completely safe, anonymous channel to share feedback, raise concerns, and connect with HR — without fear.</p>
+  <div class="hero-btns">
+    <a href="anonvoice_app.html" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="7" r="3"/><path d="M3 14a5 5 0 0110 0"/></svg>
+      Enter as Employee
+    </a>
+    <a href="anonvoice_app.html" class="btn-secondary">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+      HR Sign In
+    </a>
+  </div>
+
+  <!-- App preview mockup -->
+  <div class="hero-preview">
+    <div class="preview-bar">
+      <div class="preview-dot" style="background:#FF5F57"></div>
+      <div class="preview-dot" style="background:#FFBD2E"></div>
+      <div class="preview-dot" style="background:#28C840"></div>
+      <div class="preview-url">
+        <svg width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="12" height="9" rx="1.5"/><path d="M4 3V2a3 3 0 016 0v1"/></svg>
+        anonvoice.imibh.edu.in/app
+      </div>
+    </div>
+    <div class="preview-screen">
+      <div class="preview-sb">
+        <div class="preview-sb-logo">
+          <div class="preview-sb-icon"></div>
+          <div class="preview-sb-name">AnonVoice</div>
+        </div>
+        <div class="preview-nav-item active"><div class="preview-nav-dot"></div>Feed</div>
+        <div class="preview-nav-item"><div class="preview-nav-dot"></div>Chat with HR</div>
+        <div class="preview-nav-item"><div class="preview-nav-dot"></div>Voice rooms</div>
+      </div>
+      <div class="preview-main">
+        <div class="preview-post">
+          <div class="preview-post-hdr">
+            <div class="preview-avatar">G7</div>
+            <div>
+              <div class="preview-name">Anonymous employee</div>
+              <div style="font-size:10px;color:#A09DB8">2 hours ago · Bengaluru</div>
+            </div>
+            <div class="preview-badge">Negative</div>
+          </div>
+          <div class="preview-text">The workload has been absolutely unbearable this quarter. Three team members left and the work was redistributed without any discussion…</div>
+          <div class="preview-tag">Workload</div>
+        </div>
+        <div class="preview-post">
+          <div class="preview-post-hdr">
+            <div class="preview-avatar" style="background:linear-gradient(135deg,#A7F3D0,#6EE7B7);color:#065F46">B3</div>
+            <div>
+              <div class="preview-name">Anonymous employee</div>
+              <div style="font-size:10px;color:#A09DB8">3 hours ago · Mumbai</div>
+            </div>
+            <div class="preview-badge" style="background:#D1FAE5;color:#065F46">Positive</div>
+          </div>
+          <div class="preview-text">Team culture has genuinely improved after the new town halls…</div>
+          <div class="preview-hr-resp">
+            <div class="preview-hr-lbl">HR response</div>
+            <div class="preview-hr-txt">Thank you! We'll maintain the town hall cadence.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat"><div class="stat-n">284</div><div class="stat-l">Anonymous voices this month</div></div>
+    <div class="stat"><div class="stat-n">72%</div><div class="stat-l">Feedback resolved by HR</div></div>
+    <div class="stat"><div class="stat-n">1.4d</div><div class="stat-l">Average HR response time</div></div>
+    <div class="stat"><div class="stat-n">6</div><div class="stat-l">City offices supported</div></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-pre">Platform features</div>
+  <h2 class="section-t">Everything employees need to speak up safely</h2>
+  <p class="section-s">Built specifically for the modern workplace — where psychological safety is the foundation of great culture.</p>
+  <div class="feat-grid">
+    <div class="feat" style="--feat-color:var(--p)">
+      <div class="feat-icon" style="background:var(--plt)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--p)" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+      <h3>Anonymous feed</h3>
+      <p>Post text or voice feedback anonymously. Your identity is cryptographically protected — not even HR can trace it back to you.</p>
+    </div>
+    <div class="feat" style="--feat-color:var(--t)">
+      <div class="feat-icon" style="background:var(--tlt)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--t)" stroke-width="1.8"><path d="M8 12h8M8 8h8M8 16h5"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+      <h3>Direct HR chat</h3>
+      <p>Chat privately with HR using real voice notes or text. Real microphone recording — send actual audio messages, not simulated ones.</p>
+    </div>
+    <div class="feat" style="--feat-color:var(--a)">
+      <div class="feat-icon" style="background:var(--alt)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--a)" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg></div>
+      <h3>Voice rooms</h3>
+      <p>Join anonymous group voice sessions. No names revealed. HR moderates but can never identify who's speaking.</p>
+    </div>
+    <div class="feat" style="--feat-color:var(--c)">
+      <div class="feat-icon" style="background:var(--clt)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--c)" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+      <h3>HR dashboard</h3>
+      <p>HR gets powerful analytics — sentiment trends, trending issues, office comparisons — all without seeing any individual identity.</p>
+    </div>
+    <div class="feat" style="--feat-color:#8B5CF6">
+      <div class="feat-icon" style="background:#EDE9FE"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="1.8"><circle cx="12" cy="10" r="4"/><path d="M6 22a6 6 0 0112 0"/><path d="M21 8a3 3 0 010 6"/><path d="M3 8a3 3 0 000 6"/></svg></div>
+      <h3>Wellness map</h3>
+      <p>Real interactive map showing aggregated wellness scores by city office. HR can identify at-risk locations and take action proactively.</p>
+    </div>
+    <div class="feat" style="--feat-color:var(--g)">
+      <div class="feat-icon" style="background:var(--glt)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.8"><path d="M18 8a6 6 0 01-7.743 5.743L10 14l-1 1-1 1H6v2H2v-4l4.257-4.257A6 6 0 0118 8z"/></svg></div>
+      <h3>Multi-reply threads</h3>
+      <p>HR can reply to a post multiple times as situations evolve — keeping employees updated throughout the resolution process.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-pre">Simple process</div>
+  <h2 class="section-t">Up and running in seconds</h2>
+  <p class="section-s">No accounts, no registration, no friction. Just your voice.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">1</div>
+      <h3>Select your office</h3>
+      <p>Choose your city location. That's the only data we ever collect from you.</p>
+    </div>
+    <div class="step">
+      <div class="step-n">2</div>
+      <h3>Post or voice</h3>
+      <p>Share feedback as text, a voice note, or join a live anonymous group session.</p>
+    </div>
+    <div class="step">
+      <div class="step-n">3</div>
+      <h3>HR responds</h3>
+      <p>HR sees your concern (never your identity) and responds in the feed or chat.</p>
+    </div>
+    <div class="step">
+      <div class="step-n">4</div>
+      <h3>Get resolution</h3>
+      <p>Track the status of your feedback from pending to resolved — completely anonymously.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section class="roles" id="roles">
+  <div class="section-pre">Two views, one platform</div>
+  <h2 class="section-t">Designed for both sides of the conversation</h2>
+  <p class="section-s">Employees get safety. HR gets insight. Everyone gets better outcomes.</p>
+  <div class="roles-grid">
+    <div class="role-card role-emp">
+      <div class="role-icon" style="background:var(--plt)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--p)" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0114 0"/></svg></div>
+      <h3>For Employees</h3>
+      <p>Speak up without consequence. Your name never appears anywhere in the system.</p>
+      <ul class="role-list">
+        <li>Zero registration — anonymous by default</li>
+        <li>Post text or record real voice notes</li>
+        <li>Chat privately with HR — fully anonymous</li>
+        <li>Vote on issues that matter to you</li>
+        <li>Join or RSVP to anonymous voice rooms</li>
+        <li>Track feedback status updates</li>
+      </ul>
+    </div>
+    <div class="role-card role-hr">
+      <div class="role-icon" style="background:var(--tlt)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--t)" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+      <h3>For HR Teams</h3>
+      <p>Get the insights you need to act — without the bias of knowing who's speaking.</p>
+      <ul class="role-list">
+        <li>Sentiment analytics across offices and time</li>
+        <li>Respond to posts with multiple follow-ups</li>
+        <li>Real-time wellness map of all locations</li>
+        <li>Priority alerts for high-severity posts</li>
+        <li>Create and moderate anonymous voice rooms</li>
+        <li>Full dashboard with trending issue tracking</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="section-pre">What employees say</div>
+  <h2 class="section-t">Real feedback, real impact</h2>
+  <p class="section-s">When employees feel safe, they share what actually matters.</p>
+  <div class="testi-grid">
+    <div class="tcard">
+      <div class="tcard-stars">★★★★★</div>
+      <div class="tcard-text">"I raised something I've been scared to say for 2 years. HR actually responded and changed the policy. I can't believe this worked."</div>
+      <div class="tcard-author">
+        <div class="tcard-av" style="background:linear-gradient(135deg,#C4C1FF,#A5B4FC);color:#3C3489">K1</div>
+        <div><div class="tcard-name">Anonymous employee</div><div class="tcard-role">Hyderabad office</div></div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-stars">★★★★★</div>
+      <div class="tcard-text">"The voice rooms changed everything. Hearing other people feel the same way, anonymously, made it real. Management finally took notice."</div>
+      <div class="tcard-author">
+        <div class="tcard-av" style="background:linear-gradient(135deg,#A7F3D0,#6EE7B7);color:#065F46">R5</div>
+        <div><div class="tcard-name">Anonymous employee</div><div class="tcard-role">Bengaluru office</div></div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-stars">★★★★★</div>
+      <div class="tcard-text">"As HR, I was getting sanitised feedback before. Now I see what's really happening in our offices — and I can actually act on it."</div>
+      <div class="tcard-author">
+        <div class="tcard-av" style="background:linear-gradient(135deg,#D1FAE5,#A7F3D0);color:#065F46">HR</div>
+        <div><div class="tcard-name">HR team member</div><div class="tcard-role">AnonVoice HR view</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="privacy" id="privacy">
+  <h2 class="privacy-title">Privacy isn't a feature. It's the whole point.</h2>
+  <p class="privacy-sub">Your identity is never stored, logged, or inferred. Not by us, not by HR, not by anyone.</p>
+  <div class="privacy-pills">
+    <div class="ppill">🔒 Zero identity storage</div>
+    <div class="ppill">👁 HR cannot trace posts</div>
+    <div class="ppill">🎙 Voice is anonymised</div>
+    <div class="ppill">📍 Location-only data</div>
+    <div class="ppill">🚫 No cookies or tracking</div>
+    <div class="ppill">✅ Aggregated insights only</div>
+  </div>
+  <a href="anonvoice_app.html" class="btn-primary" style="background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.3);box-shadow:none">Learn how we protect you →</a>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Ready to make your workplace better?</h2>
+  <p>Join hundreds of employees who are already using AnonVoice to create the workplace they deserve.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+    <a href="anonvoice_app.html" class="btn-primary">
+      Enter as Employee →
+    </a>
+    <a href="anonvoice_app.html" class="btn-secondary">
+      Sign in as HR
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">AnonVoice</div>
+      <p class="footer-desc">Safe, anonymous workplace feedback platform built for IMI Bhubaneswar. Every voice matters — no name needed.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <a href="anonvoice_app.html">Anonymous feed</a>
+      <a href="anonvoice_app.html">Chat with HR</a>
+      <a href="anonvoice_app.html">Voice rooms</a>
+      <a href="anonvoice_app.html">HR dashboard</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About</a>
+      <a href="#">Privacy policy</a>
+      <a href="#">Terms of use</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Help centre</a>
+      <a href="#">HR guide</a>
+      <a href="#">Employee guide</a>
+      <a href="#">Report an issue</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 AnonVoice · IMI Bhubaneswar. All rights reserved.</span>
+    <span>Built with ❤️ for a better workplace</span>
+  </div>
+</footer>
+
+<script>
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+// Nav shadow on scroll
+window.addEventListener('scroll',()=>{
+  const nav=document.querySelector('nav');
+  nav.style.boxShadow=window.scrollY>20?'0 4px 24px rgba(0,0,0,.08)':'none';
+});
+</script>
+</body>
+</html>
